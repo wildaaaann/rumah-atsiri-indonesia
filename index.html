@@ -162,6 +162,36 @@
     img { display: block; }
     img[loading="lazy"] { background: #E5EBE0; }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+    /* Theme system */
+    :root{color-scheme:light;--surface:#F4F1EA;--surface-raised:#FAF8F4;--surface-soft:#EAE4D7;--surface-muted:#E5EBE0;--text-primary:#242D1E;--text-secondary:#3A4A2E;--text-muted:#4B5E3C;--border-color:rgba(75,94,60,.18);--accent:#9E5B28;--nav-surface:rgba(244,241,234,.94);--card-surface:rgba(250,248,244,.94)}
+    html[data-theme="dark"]{color-scheme:dark;--surface:#17251D;--surface-raised:#22332A;--surface-soft:#2D4035;--surface-muted:#344A3C;--text-primary:#F2EEE4;--text-secondary:#D5DDCF;--text-muted:#B5C4A6;--border-color:rgba(181,196,166,.2);--accent:#E0A45F;--nav-surface:rgba(23,37,29,.96);--card-surface:#22332A}
+    body{background-color:var(--surface);color:var(--text-primary)}
+    header#navbar{background:var(--nav-surface)!important;border-color:var(--border-color)!important}
+    .polaroid-frame,.botanical-card{background:var(--card-surface)!important;border-color:var(--border-color)!important}
+    .theme-toggle{flex:0 0 auto;border:1px solid var(--border-color)}
+    html[data-theme="dark"] .text-sage-900,html[data-theme="dark"] .text-sage-800,html[data-theme="dark"] .text-sage-700,html[data-theme="dark"] .text-sage-800\/90{color:var(--text-primary)!important}
+    html[data-theme="dark"] .bg-paper-50,html[data-theme="dark"] .bg-paper-50\/90,html[data-theme="dark"] .bg-paper-50\/95,html[data-theme="dark"] .bg-paper-100,html[data-theme="dark"] .bg-paper-100\/90,html[data-theme="dark"] .bg-paper-200{background-color:var(--surface-soft)!important}
+    html[data-theme="dark"] .bg-sage-100,html[data-theme="dark"] .bg-sage-200,html[data-theme="dark"] .bg-sage-200\/80{background-color:var(--surface-muted)!important}
+    html[data-theme="dark"] .text-paper-50{color:#17251D!important}
+    html[data-theme="dark"] .text-paper-200{color:var(--text-secondary)!important}
+    html[data-theme="dark"] .border-sage-700\/15,html[data-theme="dark"] .border-sage-700\/20{border-color:var(--border-color)!important}
+    html[data-theme="dark"] .text-amberglass-700{color:var(--accent)!important}
+    html[data-theme="dark"] .bg-amberglass-500{background-color:var(--accent)!important}
+    html[data-theme="dark"] .nav-link::after{background-color:var(--accent)}
+    html[data-theme="dark"] .mobile-nav-link{color:var(--text-primary)!important}
+    html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{color:var(--text-primary)!important;background-color:var(--surface-raised)!important;border-color:var(--border-color)!important}
+    html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::placeholder{color:var(--text-muted)!important}
+    html[data-theme="dark"] footer{background:#101B15!important;color:var(--text-secondary)!important}
+    html[data-theme="dark"] .bg-white{background-color:var(--surface-raised)!important}
+    html[data-theme="dark"] ::-webkit-scrollbar-track{background:#17251D}
+    html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:#6E825B}
+    *,*::before,*::after{box-sizing:border-box}
+    img,svg{max-width:100%}
+    @media(max-width:1023px){#navbar .max-w-7xl>.flex{min-height:4.5rem;height:auto}#mobileMenu{max-height:calc(100vh - 4.5rem);overflow-y:auto}}
+    @media(max-width:640px){body{overflow-x:clip}#navbar .max-w-7xl{padding-left:1rem;padding-right:1rem}#navbar a[href="#home"]{gap:.55rem;min-width:0}#navbar a[href="#home"] .w-11{width:2.5rem;height:2.5rem;flex:0 0 auto}#navbar a[href="#home"] span:first-child{font-size:1.15rem}#navbar a[href="#home"] span:last-child{font-size:8px}#navbar .flex.items-center.gap-2{gap:.35rem}#navbar #openCartBtn,#navbar #mobileMenuBtn,#navbar #themeToggle{padding:.55rem}section{scroll-margin-top:5rem}#home{padding-top:2rem;padding-bottom:3.5rem}#home h1{font-size:clamp(2.35rem,10vw,3.25rem)}.polaroid-frame{padding:8px 8px 18px}#bookingForm{min-width:0}footer .grid{gap:2rem}}
+    @media(min-width:641px) and (max-width:1023px){#home h1{font-size:clamp(3rem,6vw,4.25rem)}}
+
 </style>
 </head>
 <body class="antialiased selection:bg-sage-700 selection:text-paper-50">
@@ -198,6 +228,9 @@
 <a class="nav-link py-1" href="#brand-strategy">Brand Strategy</a></nav>
 <!-- Action Buttons: Cart & Mobile Menu -->
 <div class="flex items-center gap-2 sm:gap-3">
+<button aria-label="Aktifkan dark mode" aria-pressed="false" class="theme-toggle p-2.5 rounded-full bg-paper-200 hover:bg-sage-200 text-sage-900 transition" id="themeToggle" type="button" title="Ganti tema">
+<svg id="themeIcon" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.6 8.6 0 1 0 20.5 15.2Z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
 <button aria-label="Keranjang Belanja" class="relative p-2.5 rounded-full bg-paper-200 hover:bg-sage-200 text-sage-900 transition" id="openCartBtn" type="button">
 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
 <path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -842,7 +875,7 @@
 </div>
 </div>
 <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-paper-200/65">
-<p>© 2026 Rumah Atsiri Indonesia • Digital Branding Concept by Kelompok 3 (Sabrina, Nada, Bakita, Annisa, Azzahra — Universitas Bakrie).</p>
+<p>© 2026 Rumah Atsiri Indonesia • Digital Branding Concept by Kelompok 3 (Sabrina, Nada, Bakita, Annisa, Azzahra, Key — Universitas Bakrie).</p>
 <p>Crafted with Natural Palette &amp; Sustainable Spirit.</p>
 </div>
 </div>
@@ -1289,6 +1322,28 @@
     });
     document.querySelectorAll('.mobile-nav-link').forEach(link => {
       link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Tema tersimpan dan dipulihkan saat halaman dibuka kembali.
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    function applyTheme(theme) {
+      const dark = theme === 'dark';
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      themeToggle.setAttribute('aria-pressed', String(dark));
+      themeToggle.setAttribute('aria-label', dark ? 'Aktifkan light mode' : 'Aktifkan dark mode');
+      themeToggle.title = dark ? 'Ganti ke Light Mode' : 'Ganti ke Dark Mode';
+      themeIcon.innerHTML = dark
+        ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke-linecap="round"/>'
+        : '<path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.6 8.6 0 1 0 20.5 15.2Z" stroke-linecap="round" stroke-linejoin="round"/>';
+    }
+    let savedTheme = 'light';
+    try { savedTheme = localStorage.getItem('rumahAtsiriTheme') || 'light'; } catch (e) {}
+    applyTheme(savedTheme);
+    themeToggle.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try { localStorage.setItem('rumahAtsiriTheme', next); } catch (e) {}
     });
 
     // Inisialisasi Halaman saat Dimuat
